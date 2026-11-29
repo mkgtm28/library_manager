@@ -70,7 +70,7 @@ button {
 .panel {
   border: 1px solid #e5e7eb;
   border-radius: 14px;
-  background: white;
+  background: rgb(90, 89, 94);
   box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
 }
 
@@ -80,7 +80,7 @@ button {
 
 .stat-card p {
   margin: 0 0 12px;
-  color: #64748b;
+  color: #dce0e5;
   font-size: 14px;
 }
 
