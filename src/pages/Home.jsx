@@ -1,63 +1,29 @@
-const stats = [
-  { label: "Total books", value: "1,284" },
-  { label: "Members", value: "346" },
-  { label: "Books borrowed", value: "89" },
-  { label: "Overdue", value: "7" },
-];
+import Sidebar from "../components/Sidebar";
+import StatCard from "../components/StatCard";
+import RecentIssues from "../components/RecentIssues";
+import PopularBooks from "../components/PopularBooks";
+import { stats } from "../data/dashboardData";
 
-const recentLoans = [
-  { title: "The Hobbit", member: "Maya Patel", dueDate: "Nov 12, 2026" },
-  { title: "Dune", member: "Arjun Shah", dueDate: "Nov 14, 2026" },
-  { title: "Pride and Prejudice", member: "Sara Khan", dueDate: "Nov 16, 2026" },
-];
-
-function StatCard({ label, value }) {
+export default function Home() {
   return (
-    <article className="stat-card">
-      <p>{label}</p>
-      <strong>{value}</strong>
-    </article>
-  );
-}
+    <div className="min-h-screen bg-slate-50 md:flex">
+      <Sidebar />
 
-function RecentLoans() {
-  return (
-    <section className="panel">
-      <h2>Recent loans</h2>
-      <ul className="loan-list">
-        {recentLoans.map((loan) => (
-          <li key={`${loan.title}-${loan.member}`}>
-            <div>
-              <strong>{loan.title}</strong>
-              <span>Borrowed by {loan.member}</span>
-            </div>
-            <span>Due {loan.dueDate}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+      <main className="min-w-0 flex-1">
+        {/* Move the dashboard header here */}
+        <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {stats.map((stat) => (
+              <StatCard key={stat.label} {...stat} />
+            ))}
+          </section>
 
-export default function HomePage() {
-  return (
-    <main className="dashboard">
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">LIBRARY OVERVIEW</p>
-          <h1>Dashboard</h1>
-          <p>Welcome back. Here’s what’s happening in your library.</p>
+          <section className="mt-8 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+            <RecentIssues />
+            <PopularBooks />
+          </section>
         </div>
-        <button type="button">＋ Add a book</button>
-      </header>
-
-      <section className="stats-grid" aria-label="Library statistics">
-        {stats.map((stat) => (
-          <StatCard key={stat.label} {...stat} />
-        ))}
-      </section>
-
-      <RecentLoans />
-    </main>
+      </main>
+    </div>
   );
 }
